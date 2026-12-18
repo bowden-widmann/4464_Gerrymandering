@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.DS_Store
+.pytest_cache/
+
+# Made by setup_data.py from the .shp.xz
+data/ny/shapefiles/*.shp
+*.part
+
+# Adjacency cache rebuilt on first run (outputs/shared/ny_block_adjacency.npz)
+/outputs/
+
+# Run outputs stay local; only code and inputs are in git
+final_model/outputs/
+former_model/outputs/
+
+# Redistricting Data Hub data may not be republished; download it yourself (see README)
+data/ny/ny_2024_results_by_2020_blocks.csv

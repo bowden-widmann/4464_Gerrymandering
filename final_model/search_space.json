@@ -1,0 +1,246 @@
+{
+  "schema": 1,
+  "districts": 26,
+  "objective": "sum((1 - exact_dissolved_PP)**2)",
+  "tie_tolerance": 1e-10,
+  "baseline_tolerance": 15000,
+  "tolerances": [
+    15000,
+    25000,
+    50000,
+    10000
+  ],
+  "maps_per_start": 5,
+  "families": {
+    "A": {
+      "seed_policy": "uniform",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 0,
+      "catchment": false,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "B": {
+      "seed_policy": "kmeans",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 2000,
+      "catchment": false,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "C": {
+      "seed_policy": "kmeans",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 5000,
+      "catchment": false,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "D": {
+      "seed_policy": "kmeans",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 10000,
+      "catchment": false,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "E": {
+      "seed_policy": "uniform",
+      "growth": "pp_sequential",
+      "distance_cap_m": 0,
+      "catchment": false,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "F": {
+      "seed_policy": "uniform",
+      "growth": "random",
+      "distance_cap_m": 0,
+      "catchment": false,
+      "feasibility": "none",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "G": {
+      "seed_policy": "uniform",
+      "growth": "flexible",
+      "distance_cap_m": 0,
+      "catchment": false,
+      "feasibility": "none",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "H": {
+      "seed_policy": "kmeans",
+      "growth": "flexible",
+      "distance_cap_m": 5000,
+      "catchment": false,
+      "feasibility": "none",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "C1": {
+      "seed_policy": "current",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 0,
+      "catchment": true,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0.75,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "C2": {
+      "seed_policy": "graph_farthest",
+      "growth": "pp_concurrent",
+      "distance_cap_m": 0,
+      "catchment": true,
+      "feasibility": "cap_guard",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0.75,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    },
+    "C3": {
+      "seed_policy": "current",
+      "growth": "random",
+      "distance_cap_m": 0,
+      "catchment": true,
+      "feasibility": "none",
+      "repair_max_transfers": 1000,
+      "repair_admission_people": 150000,
+      "catchment_bias": 0.75,
+      "displacement_limit": 5000,
+      "displacement_candidates": 64
+    }
+  },
+  "creation_options": {
+    "plan_attempts": 1,
+    "concurrent_initial_deviation_fraction": 0.1,
+    "seed_candidates_per_catchment": 8,
+    "catchment_rotation_radians": 0.4,
+    "prior_assignment_preference": "iterations_2_to_5_via_centroid_catchment_policy",
+    "centroid_catchment_policy": "prior_assignment",
+    "centroid_catchment_policy_evidence": "2026-12-08 real-input test: C1 s2026/s2027 iteration 2 with policy 'none' left 23,005/10,749 blocks unassigned (invalid); 'prior_assignment' produced valid i2 and i3 with zero repair transfers (S 14.284->14.232->14.348; 14.527->14.358->14.259).",
+    "relocation": {
+      "max_rounds": 40,
+      "step": 1.0,
+      "description": "Leave-behind expansion (LEAVE_BEHIND_EXPANSION.md): capped PP growth; on stall lift cap, then relocate homes toward absorbed territory and regrow. Round 1 equals the old cap_guard attempt.",
+      "min_step": 0.125,
+      "admission_people": 300000,
+      "flow_repair_seconds": 45,
+      "status": "implemented, tested, NOT used in the grid (2026-12-08): no valid map in 4 real trials; see parameter_audit.md"
+    }
+  },
+  "limits": {
+    "creation_seconds": 600,
+    "pp_seconds": 1800,
+    "pp_large_seconds": 2400,
+    "iota_seconds": 5400,
+    "zeta_seconds": 1200,
+    "save_reserve_seconds": 300,
+    "initial_phase_seconds": 7200,
+    "adaptive_phase_seconds": 3600,
+    "zeta_total_seconds": 3600,
+    "iota_start_remaining_seconds": 7200
+  },
+  "pp_small": {
+    "patch_sizes": [
+      256,
+      64,
+      16,
+      4
+    ],
+    "patch_trials": 100,
+    "max_steps": 100
+  },
+  "pp_large": {
+    "patch_sizes": [
+      256,
+      128,
+      64,
+      32,
+      16,
+      8,
+      4
+    ],
+    "patch_trials": 400,
+    "max_steps": 500
+  },
+  "iota": {
+    "seed_trials": 4,
+    "max_sweeps": 20,
+    "repair_max_transfers": 100,
+    "repair_extra_people": 5000,
+    "pair_order": "sorted"
+  },
+  "zeta": {
+    "ratios": [
+      16,
+      24
+    ],
+    "max_rounds": 12,
+    "max_changes_per_round": 150,
+    "repair_rounds": 10,
+    "population_weight": 1.0,
+    "population_mode": "temporary",
+    "temporary_tolerance_multiplier": 3.0,
+    "cooldown_rounds": 2,
+    "block_population_percentile": 95.0,
+    "max_block_population_factor": 3.0,
+    "require_pp_improvement": false
+  },
+  "adaptive_rules": {
+    "top_noncatchment_families": 2,
+    "paired_replicates": 2,
+    "extra_baseline_replicates": 2,
+    "reliable_valid_rate": 1.0,
+    "diagnostics_if_no_noncatchment_valid": [
+      "A_cap",
+      "A_none",
+      "C_cap",
+      "C_none",
+      "G_repair3000",
+      "H_repair3000"
+    ],
+    "max_catchment_optimizer_sources": 2,
+    "max_zeta_sources": 2,
+    "max_large_pp_sources": 2,
+    "rolling_estimate": "max(last 5 durations, default estimate), times 1.25",
+    "extension": "fresh starts; each family/seed paired across all declared tolerances; alternate top-2 noncatchment families. While no noncatchment map has validated, odd slots use the top-2 catchment families (1:1 by start count). Five iterations plus matched small PP if successful.",
+    "max_consecutive_unexpected_errors": 3,
+    "max_catchment_optimizer_sources_fallback": 4,
+    "catchment_extension_fallback": true
+  }
+}
